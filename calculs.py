@@ -1,3 +1,6 @@
+on
+Calculs
+ · PY
 # -*- coding: utf-8 -*-
 """Calculs du tableau de bord (sans dépendance à Streamlit, donc testables)."""
 import copy
@@ -5,22 +8,24 @@ import csv
 import json
 import pathlib
 import sys
-
-RACINE = pathlib.Path(__file__).resolve().parent.parent
+ 
+ICI = pathlib.Path(__file__).resolve().parent
+# Dossier du projet : le parent de tableau_de_bord/, ou le dossier même si les fichiers sont à la racine du dépôt
+RACINE = ICI if (ICI / "donnees").exists() else ICI.parent
 sys.path.insert(0, str(RACINE / "modele"))
 from optimiser_vitesses import Probleme, resoudre, meilleure_vitesse_unique, DONNEES  # noqa: E402
-
-
+ 
+ 
 def lire_csv(nom):
     with open(DONNEES / nom, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
+ 
+ 
 def parametres():
     with open(DONNEES / "parametres.json", encoding="utf-8") as f:
         return json.load(f)
-
-
+ 
+ 
 def comparer(params, hs, zarzis_annulee=False):
     """Renvoie les trois plans A, B, C avec leurs indicateurs, ou None si le problème est infaisable."""
     params = copy.deepcopy(params)
@@ -44,8 +49,8 @@ def comparer(params, hs, zarzis_annulee=False):
         r["vitesses"] = vit
         sortie[nom] = r
     return sortie, P, statut
-
-
+ 
+ 
 def alertes(params, hs, vitesses, P):
     """Alertes affichées : gabarit, mer, réglementation."""
     a = []
@@ -64,8 +69,8 @@ def alertes(params, hs, vitesses, P):
     a.append(("info", "Vent ≥ 20 nœuds à Zarzis : mouvements limités (port) ; l'escale peut être annulée."))
     a.append(("info", "Mer Méditerranée : zone ECA SOx, soufre ≤ 0,10 % ; pilotage obligatoire (> 300 TJB) ; ISPS ; CII (≥ 5 000 GT)."))
     return a
-
-
+ 
+ 
 def redevances_indicatives(params, passagers=None):
     """Redevances de Zarzis d'après le barème de 2017 (en euros), hors pilotage et remorquage.
     V = L × l × Te ; stationnement tranche 10 001-25 000 m³ avec abattement de 50 % pour la croisière."""
@@ -85,3 +90,4 @@ def redevances_indicatives(params, passagers=None):
     return {"volume_m3": round(v), "stationnement_eur": round(stat, 1), "passagers_eur": pax_eur,
             "passerelle_eur": passerelle, "surete_eur": round(surete, 1),
             "total_eur": round(stat + pax_eur + passerelle + surete, 1), "passagers": pax}
+ 

@@ -1,0 +1,5 @@
+scenario_mer,cas,statut,verif_enumeration,ports,vitesses_kn,carburant_A_t,carburant_C_t,gain_carburant_pct,co2_evite_t,heures_en_mer_C,heures_attente_C
+calme,Itinéraire prévu (avec Zarzis),OPTIMAL,True,VALLETTA > ZARZIS > GOULETTE > PALERMO > VALLETTA,14 14.5 13.5 13,68.5,56.55,17.4,38.3,63.9,0.0
+calme,Zarzis annulée (vent ≥ 20 nœuds),OPTIMAL,True,VALLETTA > GOULETTE > PALERMO > VALLETTA,8 11.5 11.5,55.48,35.79,35.5,63.1,61.5,11.1
+agitee,Itinéraire prévu (avec Zarzis),OPTIMAL,True,VALLETTA > ZARZIS > GOULETTE > PALERMO > VALLETTA,14 14.5 13.5 13,78.46,63.89,18.6,46.7,63.9,0.0
+agitee,Zarzis annulée (vent ≥ 20 nœuds),OPTIMAL,True,VALLETTA > GOULETTE > PALERMO > VALLETTA,8 11.5 11.5,63.14,39.01,38.2,77.4,61.5,11.1

@@ -1,0 +1,5 @@
+code,nom,lat,lon,longueur_max_m,tirant_eau_max_m,largeur_max_m,taux_occupation_poste,statut
+VALLETTA,La Valette,35.8989,14.5146,,,,,données portuaires non renseignées
+ZARZIS,Zarzis,33.49,11.12,185,9,,0.4,longueur et tirant d'eau confirmés par le port ; largeur non limitée ; poste de croisière n°1 occupé à 40 %
+GOULETTE,La Goulette,36.8183,10.3053,,,,,données portuaires non renseignées
+PALERMO,Palerme,38.122,13.37,,,,,données portuaires non renseignées

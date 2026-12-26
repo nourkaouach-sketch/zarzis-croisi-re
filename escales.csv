@@ -1,0 +1,5 @@
+seq,port,jour,heure_debut,heure_fin,duree_escale_h
+1,ZARZIS,2,07:00,12:00,9
+2,GOULETTE,3,07:00,12:00,9
+3,PALERMO,4,07:00,12:00,9
+4,VALLETTA,5,07:00,12:00,0

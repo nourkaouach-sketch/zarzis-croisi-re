@@ -1,0 +1,28 @@
+{
+  "depart": {"port": "VALLETTA", "jour": 1, "heure": "17:00"},
+  "vitesses_kn": {"min": 8.0, "max": 16.0, "pas": 0.5},
+  "navire": {
+    "nom": "Le Boréal",
+    "operateur": "Ponant",
+    "longueur_m": 142.1,
+    "largeur_m": 18.0,
+    "tirant_eau_m": 4.7,
+    "jauge_brute": 10950,
+    "vitesse_service_kn": 16.0,
+    "cabines": 132
+  },
+  "modele": {
+    "puissance_propulsion_service_kw": 4600,
+    "puissance_hotel_kw": 1400,
+    "consommation_specifique_g_par_kwh": 200,
+    "facteur_co2_t_par_t_carburant": 3.206,
+    "coefficient_vagues": 0.04,
+    "hs_limite_m": 3.0,
+    "vitesse_max_si_hs_limite_kn": 12.0
+  },
+  "poids": {"carburant": 0.7, "duree": 0.1, "confort": 0.2},
+  "scenarios": {
+    "calme":  {"hs_m": [0.8, 0.6, 0.9, 1.0]},
+    "agitee": {"hs_m": [2.5, 2.0, 2.5, 2.5]}
+  }
+}

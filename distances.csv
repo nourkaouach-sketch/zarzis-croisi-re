@@ -1,0 +1,7 @@
+depart,arrivee,distance_nm,orthodromie_nm,statut,methode
+VALLETTA,ZARZIS,230.2,221.3,estimation recoupée,searoute ; 4 % au-dessus de l'orthodromie : cohérent
+ZARZIS,GOULETTE,251.1,203.8,estimation,searoute ; tracé au large de Kerkennah puis cap Bon (≈ 265 mn estimées à la main) : ordre de grandeur cohérent
+GOULETTE,PALERMO,173.7,165.7,estimation recoupée,searoute ; breezada.com donne 165 mn La Goulette-Palerme
+PALERMO,VALLETTA,225.0,144.3,estimation corrigée,tracé à la main par le cap San Vito et le cap Boeo (≈ 30 + 35 + 152 mn) ; la valeur searoute (259.9) est écartée car trop longue
+VALLETTA,GOULETTE,215.0,210.9,estimation corrigée,breezada.com donne 211 mn La Valette-Tunis ; la valeur searoute (249.8) est écartée
+ZARZIS,PALERMO,319.6,298.9,estimation,searoute ; non utilisée dans l'itinéraire de base

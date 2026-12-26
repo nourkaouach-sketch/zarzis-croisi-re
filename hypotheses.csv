@@ -1,0 +1,35 @@
+parametre,valeur,unite,statut,source_ou_justification
+Zarzis : tirant d'eau maximal autorisé,9,m,confirmé (port),communication écrite du port 24/12/2026 ; la page anglaise de l'OMMP indique 7.5 m sans date
+Zarzis : longueur maximale,185,m,confirmé (port),communication écrite du port 24/12/2026
+Zarzis : largeur maximale,non limitée,,confirmé (port),communication écrite du port 24/12/2026
+Zarzis : poste de croisière,n°1,,confirmé (port),communication écrite du port 24/12/2026
+Zarzis : taux d'occupation du poste,40,%,confirmé (port),période de référence non précisée
+Zarzis : dragage,"février 2027 ; 11 m ; navires de 220 m",,confirmé (port),date prévisionnelle annoncée par le port
+Zarzis : vent et houle,20,nœuds,confirmé (port),« mouvements limités » ; hypothèse de modélisation : escale annulée ce jour-là (scenario_vent.csv)
+Zarzis : marée,faible,,confirmé (port) + public,OMMP : marnage de 0.3 à 1.1 m
+Zarzis : chenal et bassin,"chenal 8.4 km, 125 m, -11 m ; bassin 35 ha",,public (OMMP),https://www.ommp.nat.tn/ports/zarzis/
+Zarzis : pilotage,obligatoire (navires > 300 TJB),,public (OMMP),https://www.ommp.nat.tn/services-portuaires ; code des ports maritimes (loi 2009-48)
+Zarzis : remorquage,disponible 24 h/24 (hypothèse : 1 remorqueur par manœuvre),,public (OMMP) + hypothèse,OMMP : remorqueurs et pilotines disponibles à toute heure ; le nombre de remorqueurs requis n'est pas publié
+Zarzis : horaires d'accès,24 h/24,,public (OMMP),hypothèse retenue : entrée de jour (fenêtre 07:00-12:00) par prudence
+Zarzis : redevances,"passagers 4 € ; passerelle 300 € ; stationnement et abri −50 % croisière",,public (barème 2017),arrêté du 22 août 2017 (JORT n°67) ; barème exprimé en euros ; à confirmer s'il a été révisé
+Zarzis : sûreté,ISPS applicable,,norme (OMI),ISPS : navires à passagers en voyage international ; accès au port soumis à carte d'accès (OMMP)
+Navire : dimensions et vitesse de service,142.1 m ; 18 m ; 4.7 m ; 10 950 GT ; 16 nœuds,,donnée constructeur,fiche Fincantieri ; autres sources 10 700 à 10 944 GT et 4.7 à 4.8 m
+Navire : propulsion,2 × 2 300 kW électriques,,public (Bureau Veritas),rapport BEA-mer et cargos-paquebots.net ; soit 4 600 kW
+Navire : groupes électrogènes,4 × Wärtsilä 8L20 de 1 600 kW,,public (Bureau Veritas),6 400 kW installés ; plus groupes auxiliaires et de secours
+Puissance de propulsion à 16 nœuds,4600,kW,cohérent avec la source,les moteurs de propulsion totalisent 4 600 kW ; hypothèse : pleine puissance à 16 nœuds (en pratique la marge de mer fait baisser la valeur)
+Puissance hôtelière,1400,kW,hypothèse raisonnée,6 400 kW installés - 4 600 kW de propulsion = 1 800 kW disponibles ; 1 400 kW supposés en moyenne (≈ 78 %) ; sensibilité testée de 800 à 2 000 kW
+Consommation spécifique,200,g/kWh,cohérent avec la source,Wärtsilä 20 : 196 à 201 g/kWh entre 75 % et 100 % de charge (fiche constructeur) ; testée à 190 et 210
+Facteur d'émission CO2,3.206,t CO2 / t carburant,norme,règlement (UE) 2015/757 pour le gazole marin
+Loi de puissance,P proportionnelle à v^3,,hypothèse classique,résistance à l'avancement approchée ; usuelle en pré-étude
+Surconsommation due aux vagues,"1 + 0.04 Hs^2",,hypothèse,non calibrée ; sensibilité testée (×0.5 et ×2) : effet faible
+Inconfort,"Hs^2 (v/16)^2 × heures",m²·h,hypothèse,indice simple sans donnée de confort ; sensibilité aux poids testée
+Vitesses autorisées,8 à 16 par pas de 0.5,nœuds,hypothèse,grille discrète
+Vitesse maximale si Hs > 3 m,12,nœuds,hypothèse,règle de prudence simple
+Hauteur significative des vagues,"calme 0.6 à 1.0 ; agitée 2.0 à 2.5",m,hypothèse encadrée,Méditerranée : médiane d'été jusqu'à ≈ 1.25 m ; médiane d'hiver jusqu'à ≈ 1.5 m ; 99e percentile d'hiver jusqu'à ≈ 5.5 m (Barbariol et al. 2021) ; pas de valeur régionale publiée pour le canal de Sicile
+Fenêtres d'arrivée,07:00 à 12:00,,hypothèse,arrivée matinale pour laisser la journée à terre ; à remplacer par le programme réel
+Durée d'escale,9,h,hypothèse,escale à la journée typique des croisières
+Départ de La Valette,jour 1 à 17:00,,hypothèse,
+Distances,voir distances.csv,mn,estimation recoupée,searoute recoupé par orthodromie et sources publiques ; 2 distances corrigées ; sensibilité testée à ±10 % : c'est l'hypothèse qui pèse le plus
+Poids de l'objectif,"carburant 0.7 ; durée 0.1 ; confort 0.2",,hypothèse,choix de l'étude ; sensibilité testée
+Sensibilité des zones météo,voir zones.csv,,hypothèse,
+Ports de La Valette / La Goulette / Palerme,gabarit supposé compatible avec un navire de 142 m,,hypothèse raisonnée,ports d'escale usuels des paquebots de cette taille ; données non collectées

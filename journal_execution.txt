@@ -1,0 +1,18 @@
+Itinéraire : VALLETTA -> ZARZIS -> GOULETTE -> PALERMO -> VALLETTA
+Distances (mn) : [230.2, 251.1, 173.7, 225.0]
+Vitesses autorisées : 8.0 à 16.0 nœuds (17 valeurs)
+
+=== Scénario : calme (Hs par tronçon = [0.8, 0.6, 0.9, 1.0]) ===
+Vérification par énumération : concordante (objectif CP-SAT 0.873454 ; énumération 0.873454)
+A. Vitesse de service + attente               vitesses=[16.0, 16.0, 16.0, 16.0] carburant=68.5 t CO2=219.6 t mer=55.0 h attente=4.0 h inconfort=37.71 violations=0 gain carburant vs A=0.0 %
+B. Meilleure vitesse unique (sans attente)    vitesses=[14.5, 14.5, 14.5, 14.5] carburant=59.7 t CO2=191.4 t mer=60.7 h attente=0.0 h inconfort=34.18 violations=0 gain carburant vs A=12.9 %
+C. Optimisation (CP-SAT)                      vitesses=[14.0, 14.5, 13.5, 13.0] carburant=56.5 t CO2=181.3 t mer=63.9 h attente=0.0 h inconfort=32.02 violations=0 gain carburant vs A=17.4 %
+
+=== Scénario : agitee (Hs par tronçon = [2.5, 2.0, 2.5, 2.5]) ===
+Vérification par énumération : concordante (objectif CP-SAT 0.865753 ; énumération 0.865753)
+A. Vitesse de service + attente               vitesses=[16.0, 16.0, 16.0, 16.0] carburant=78.5 t CO2=251.5 t mer=55.0 h attente=4.0 h inconfort=308.44 violations=0 gain carburant vs A=0.0 %
+B. Meilleure vitesse unique (sans attente)    vitesses=[14.5, 14.5, 14.5, 14.5] carburant=67.9 t CO2=217.6 t mer=60.7 h attente=0.0 h inconfort=279.52 violations=0 gain carburant vs A=13.5 %
+C. Optimisation (CP-SAT)                      vitesses=[14.0, 14.5, 13.5, 13.0] carburant=63.9 t CO2=204.8 t mer=63.9 h attente=0.0 h inconfort=264.23 violations=0 gain carburant vs A=18.6 %
+
+Résultats écrits dans /home/claude/projet_zarzis/resultats/resultats.csv
+Graphique écrit dans /home/claude/projet_zarzis/resultats/profils_vitesse.png

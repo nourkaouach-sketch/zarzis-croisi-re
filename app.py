@@ -287,13 +287,13 @@ def horaires(P, vitesses, hs, attente, params):
 
 c = types.SimpleNamespace(parametres=parametres, lire_csv=lire_csv, comparer=comparer, alertes=alertes, redevances_indicatives=redevances_indicatives, horaires=horaires)
 
-st.set_page_config(page_title="Zarzis, escale de croisière", page_icon="⚓", layout="wide")
+st.set_page_config(page_title="Zarzis, escale de croisière", layout="wide")
 
 # ---------- imports et palette ----------
 import base64  # noqa: E402
 
-CREDITS = {"photo1.jpg": "source : OMMP (ommp.nat.tn/ports/zarzis)"}   # compléter pour chaque photo : "photoN.jpg": "source : …"
-TEAL, DEEP, CORAL, SUN, MINT, SAND = "#0e7c86", "#0b3c5d", "#ff7a59", "#ffc857", "#bfe8e0", "#fdf6ec"
+CREDITS = {"photo1.jpg": "source : OMMP (ommp.nat.tn/ports/zarzis)"}   # compléter : "photoN.jpg": "source : …"
+MARINE, ARDOISE, LAITON, BRIQUE, PAPIER, FILET = "#14213d", "#5c6b7a", "#a47e3b", "#9e3b2e", "#f7f5f0", "#cfc9bd"
 ICI = pathlib.Path(__file__).resolve().parent
 PHOTOS = sorted(p for p in ICI.iterdir() if p.stem.lower().startswith("photo") and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
 
@@ -303,43 +303,43 @@ def photo_base64(p):
     return f"data:image/{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
-fond_hero = f"linear-gradient(120deg, {DEEP} 0%, {TEAL} 55%, #3fb8af 100%)"
+fond_bandeau = MARINE
 if PHOTOS:
-    fond_hero = f"linear-gradient(120deg, rgba(11,60,93,.82) 0%, rgba(14,124,134,.55) 60%, rgba(255,122,89,.35) 100%), url({photo_base64(PHOTOS[0])}) center/cover"
+    fond_bandeau = f"linear-gradient(rgba(20,33,61,.78), rgba(20,33,61,.78)), url({photo_base64(PHOTOS[0])}) center/cover"
 
 st.markdown(f"""
 <style>
-.stApp {{ background: linear-gradient(180deg, {SAND} 0%, #eaf6f4 60%, #e2f1f6 100%); }}
-section[data-testid="stSidebar"] {{ background: linear-gradient(180deg, #d9f0ec 0%, #f3ead9 100%); border-right: 3px solid {SUN}; }}
-h1, h2, h3 {{ color: {DEEP}; font-family: Georgia, 'Times New Roman', serif; }}
-.hero {{ position: relative; overflow: hidden; border-radius: 22px; padding: 34px 38px 70px 38px; margin-bottom: 18px;
-        background: {fond_hero}; color: white; box-shadow: 0 10px 30px rgba(11,60,93,.25); }}
-.hero h1 {{ color: white; font-size: 2.3rem; margin: 0 0 6px 0; }}
-.hero p {{ margin: 0; font-size: 1.05rem; opacity: .95; max-width: 760px; }}
-.hero .pill {{ display:inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45);
-              border-radius: 999px; padding: 3px 14px; margin: 12px 8px 0 0; font-size: .85rem; }}
-.hero svg {{ position:absolute; left:0; bottom:0; width:100%; height:70px; }}
-.hero svg.navire {{ left:auto; right:60px; bottom:26px; width:190px; height:70px; }}
-[data-testid="stMetric"] {{ background: white; border-radius: 16px; padding: 14px 18px; border-left: 6px solid {CORAL};
-                           box-shadow: 0 4px 14px rgba(11,60,93,.10); }}
-[data-testid="stMetricValue"] {{ color: {DEEP}; }}
-button[data-baseweb="tab"] {{ font-weight: 600; font-size: 1rem; }}
-button[data-baseweb="tab"][aria-selected="true"] {{ color: {CORAL}; }}
-div[data-baseweb="tab-highlight"] {{ background-color: {CORAL} !important; }}
-.badge {{ display:inline-block; padding: 4px 14px; border-radius: 999px; font-weight:600; margin: 0 8px 8px 0; }}
-.ok {{ background:#d8f3e6; color:#17623f; }} .warn {{ background:#fff0cf; color:#8a5a00; }} .info {{ background:#dff0fb; color:#0b4f7a; }}
-.carte {{ background:white; border-radius:16px; padding:16px 20px; box-shadow:0 4px 14px rgba(11,60,93,.10); border-top:5px solid {TEAL}; }}
-.legende {{ color:#5b6b78; font-size:.9rem; }}
+.stApp {{ background: {PAPIER}; }}
+section[data-testid="stSidebar"] {{ background: #efece4; border-right: 1px solid {FILET}; }}
+h1, h2, h3, h4 {{ color: {MARINE}; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: .1px; }}
+h4 {{ border-bottom: 1px solid {FILET}; padding-bottom: 4px; margin-top: 1.4rem; }}
+.bandeau {{ background: {fond_bandeau}; color: #f4f1ea; padding: 34px 40px 28px 40px; margin-bottom: 20px; border-bottom: 4px solid {LAITON}; }}
+.bandeau .sur {{ text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; color: #d9c9a3; margin-bottom: 8px; }}
+.bandeau h1 {{ color: #fff; font-size: 2.1rem; margin: 0 0 8px 0; font-weight: 500; }}
+.bandeau p {{ margin: 0; font-size: 1rem; color: #e6e2d8; max-width: 760px; }}
+[data-testid="stMetric"] {{ background: #fff; border: 1px solid {FILET}; border-radius: 0; padding: 12px 16px; }}
+[data-testid="stMetricLabel"] {{ color: {ARDOISE}; text-transform: uppercase; letter-spacing: .8px; font-size: .75rem; }}
+[data-testid="stMetricValue"] {{ color: {MARINE}; font-family: Georgia, serif; }}
+button[data-baseweb="tab"] {{ font-weight: 500; font-size: .98rem; color: {ARDOISE}; }}
+button[data-baseweb="tab"][aria-selected="true"] {{ color: {MARINE}; font-weight: 700; }}
+button[data-baseweb="tab"][aria-selected="true"] p {{ color: {MARINE} !important; }}
+div[data-baseweb="tab-highlight"] {{ background-color: {MARINE} !important; height: 3px !important; }}
+.note {{ background: #fff; border: 1px solid {FILET}; border-left: 4px solid {LAITON}; padding: 10px 16px; margin: 10px 0; color: {MARINE}; }}
+table.faits {{ width: 100%; border-collapse: collapse; background: #fff; }}
+table.faits td {{ border-bottom: 1px solid {FILET}; padding: 7px 12px; font-size: .95rem; }}
+table.faits td:first-child {{ color: {ARDOISE}; width: 46%; }}
+.legende {{ color: {ARDOISE}; font-size: .85rem; }}
+[data-testid="stSlider"] [role="slider"] {{ background-color: {MARINE} !important; }}
+[data-testid="stSlider"] div[style*="gradient"] {{ background: {MARINE} !important; }}
+[data-testid="stSliderThumbValue"], [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: {MARINE} !important; }}
+[data-baseweb="checkbox"] > span:first-child {{ border-color: {MARINE} !important; }}
+[data-baseweb="checkbox"] input:checked + div, label[data-baseweb="checkbox"] > span:first-child[aria-checked="true"] {{ background-color: {MARINE} !important; }}
+[data-testid="stDataFrame"] {{ border: 1px solid {FILET}; }}
 </style>
-<div class="hero">
-  <h1>⚓ Zarzis, escale de croisière</h1>
-  <p>Aide à la navigation d'un paquebot : quelle vitesse choisir, entre deux ports, pour arriver à l'heure en consommant moins ?</p>
-  <span class="pill">🚢 Le Boréal (Ponant)</span><span class="pill">📍 Étude prospective</span><span class="pill">🌊 Méditerranée centrale</span>
-  <svg class="navire" viewBox="0 0 200 70"><path d="M10 40 H190 L172 58 H30 Z" fill="white"/><rect x="45" y="22" width="110" height="18" rx="3" fill="rgba(255,255,255,.9)"/>
-   <rect x="70" y="8" width="60" height="14" rx="3" fill="white"/><rect x="108" y="0" width="10" height="10" fill="{CORAL}"/>
-   <g fill="{TEAL}"><circle cx="60" cy="31" r="3"/><circle cx="76" cy="31" r="3"/><circle cx="92" cy="31" r="3"/><circle cx="108" cy="31" r="3"/><circle cx="124" cy="31" r="3"/><circle cx="140" cy="31" r="3"/></g></svg>
-  <svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40 C150 10 300 70 450 40 S750 10 900 40 S1100 60 1200 30 V70 H0 Z" fill="rgba(255,255,255,.35)"/>
-   <path d="M0 52 C200 25 350 75 600 50 S950 25 1200 52 V70 H0 Z" fill="{SAND}"/></svg>
+<div class="bandeau">
+  <div class="sur">Étude prospective &nbsp;·&nbsp; Aide à la navigation</div>
+  <h1>Zarzis, escale de croisière</h1>
+  <p>Choix des vitesses d'un paquebot entre les escales : arriver dans les créneaux prévus en consommant moins. Cas d'étude : Le Boréal.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -347,12 +347,12 @@ params = c.parametres()
 scen = params["scenarios"]
 
 with st.sidebar:
-    st.markdown("### 🌊 Scénario")
+    st.markdown("### Scénario")
     choix = st.selectbox("Mer", ["calme", "agitée", "personnalisée"])
     base = scen["calme"]["hs_m"] if choix == "calme" else scen["agitee"]["hs_m"] if choix == "agitée" else [1.5] * 4
     hs = [st.slider(f"Hs tronçon {i+1} (m)", 0.0, 5.0, float(h), 0.1, key=f"hs{i}{choix}") for i, h in enumerate(base)]
-    vent = st.checkbox("💨 Vent ≥ 20 nœuds à Zarzis (escale annulée)", value=False)
-    st.markdown("### ⚙️ Paramètres du modèle")
+    vent = st.checkbox("Vent ≥ 20 nœuds à Zarzis (escale annulée)", value=False)
+    st.markdown("### Paramètres du modèle")
     params["modele"]["puissance_hotel_kw"] = st.slider("Charge hôtelière (kW)", 800, 2000, params["modele"]["puissance_hotel_kw"], 100)
     params["modele"]["puissance_propulsion_service_kw"] = st.slider("Propulsion à 16 nœuds (kW)", 3500, 5500, params["modele"]["puissance_propulsion_service_kw"], 100)
     wc = st.slider("Poids carburant", 0.0, 1.0, params["poids"]["carburant"], 0.05)
@@ -362,38 +362,47 @@ with st.sidebar:
     params["poids"] = {"carburant": wc / total, "duree": wd / total, "confort": wi / total}
 
 res, P, statut = c.comparer(params, hs, zarzis_annulee=vent)
-onglets = st.tabs(["🚢 Navire et port", "🗺️ Itinéraire", "📊 Résultats", "🚨 Alertes", "📚 Hypothèses"])
+onglets = st.tabs(["Navire et port", "Itinéraire", "Résultats", "Alertes", "Hypothèses"])
 
 with onglets[0]:
     n = params["navire"]
     a, b, d, e = st.columns(4)
-    a.metric("Longueur", f"{n['longueur_m']} m", "limite Zarzis 185 m")
-    b.metric("Tirant d'eau", f"{n['tirant_eau_m']} m", "limite Zarzis 9 m")
+    a.metric("Longueur (limite 185 m)", f"{n['longueur_m']} m")
+    b.metric("Tirant d'eau (limite 9 m)", f"{n['tirant_eau_m']} m")
     d.metric("Vitesse de service", f"{n['vitesse_service_kn']:g} nœuds")
     e.metric("Jauge brute", f"{n['jauge_brute']:,}".replace(",", " ") + " GT")
     ok_dim = n["longueur_m"] <= 185 and n["tirant_eau_m"] <= 9
-    st.markdown(f'<span class="badge {"ok" if ok_dim else "warn"}">{"✅ Compatible avec les limites actuelles du port" if ok_dim else "⚠️ Hors limites du port"}</span>'
-                '<span class="badge info">🏗️ Dragage prévu vers février 2027 : 11 m, navires de 220 m</span>', unsafe_allow_html=True)
-    g1, g2 = st.columns([1, 1])
+    st.markdown('<div class="note">' + ("Le navire respecte les limites actuelles du port (185 m de longueur, 9 m de tirant d'eau)."
+                if ok_dim else "Le navire dépasse les limites actuelles du port.") + "</div>", unsafe_allow_html=True)
+    g1, g2 = st.columns(2)
     with g1:
-        st.markdown("#### ⚓ Poste de croisière n°1")
-        st.progress(0.40, text="Occupé à 40 % (communication du port)")
-        st.markdown('<p class="legende">Vent ou houle à partir de 20 nœuds : mouvements des navires limités. Marée faible (0,3 à 1,1 m).</p>', unsafe_allow_html=True)
+        st.markdown("#### Port de Zarzis : données communiquées par le port")
+        st.markdown('''<table class="faits">
+<tr><td>Tirant d'eau autorisé</td><td>9 m (11 m visé après dragage)</td></tr>
+<tr><td>Longueur maximale</td><td>185 m (220 m visés)</td></tr>
+<tr><td>Poste de croisière</td><td>n° 1, occupé à 40 %</td></tr>
+<tr><td>Dragage</td><td>vers février 2027</td></tr>
+<tr><td>Vent et houle</td><td>mouvements limités dès 20 nœuds</td></tr>
+<tr><td>Marée</td><td>faible (0,3 à 1,1 m)</td></tr></table>''', unsafe_allow_html=True)
     with g2:
-        st.markdown("#### 💶 Redevances indicatives (barème 2017)")
+        st.markdown("#### Redevances indicatives, barème 2017")
         f = c.redevances_indicatives(params)
-        st.markdown(f'<div class="carte"><b style="font-size:1.6rem;color:{DEEP}">≈ {f["total_eur"]:,.0f} €</b> par escale'.replace(",", " ") +
-                    f'<br><span class="legende">Stationnement {f["stationnement_eur"]:.0f} € · passagers {f["passagers_eur"]:.0f} € ({f["passagers"]}) · passerelle {f["passerelle_eur"]:.0f} € · sûreté {f["surete_eur"]:.0f} €. Hors pilotage et remorquage.</span></div>', unsafe_allow_html=True)
+        st.markdown(f'''<table class="faits">
+<tr><td>Stationnement (−50 % croisière)</td><td>{f["stationnement_eur"]:.0f} €</td></tr>
+<tr><td>Passagers ({f["passagers"]})</td><td>{f["passagers_eur"]:.0f} €</td></tr>
+<tr><td>Passerelle</td><td>{f["passerelle_eur"]:.0f} €</td></tr>
+<tr><td>Sûreté</td><td>{f["surete_eur"]:.0f} €</td></tr>
+<tr><td><b>Total par escale</b></td><td><b>{f["total_eur"]:.0f} €</b></td></tr></table>''', unsafe_allow_html=True)
+        st.markdown('<p class="legende">Hors pilotage et remorquage.</p>', unsafe_allow_html=True)
     if PHOTOS:
-        st.markdown("#### 📷 Zarzis, ville portuaire")
+        st.markdown("#### Le port de Zarzis")
         cols = st.columns(min(3, len(PHOTOS)))
         for col, p in zip(cols, PHOTOS[:3]):
-            legende = "Le port de Zarzis" + (f" · {CREDITS[p.name]}" if p.name in CREDITS else "")
+            legende = CREDITS.get(p.name, "")
             try:
-                col.image(str(p), width="stretch", caption=legende)
+                col.image(str(p), width="stretch", caption=legende or None)
             except TypeError:   # anciennes versions de Streamlit
-                col.image(str(p), use_container_width=True, caption=legende)
-        st.markdown('<p class="legende">Photos : port de commerce de Zarzis, utilisées pour illustrer ce travail universitaire.</p>', unsafe_allow_html=True)
+                col.image(str(p), use_container_width=True, caption=legende or None)
 
 with onglets[1]:
     ports = pd.DataFrame(c.lire_csv("ports.csv"))
@@ -407,16 +416,16 @@ with onglets[1]:
         pts = ports[ports["code"].isin(P.ports)][["code", "lat", "lon"]].copy()
         carte = pdk.Deck(
             layers=[pdk.Layer("ArcLayer", arcs, get_source_position=["sx", "sy"], get_target_position=["tx", "ty"],
-                              get_source_color=[14, 124, 134, 220], get_target_color=[255, 122, 89, 220], get_width=5),
-                    pdk.Layer("ScatterplotLayer", pts, get_position=["lon", "lat"], get_radius=9000, get_fill_color=[255, 200, 87, 255],
-                              get_line_color=[11, 60, 93, 255], stroked=True, line_width_min_pixels=2, radius_min_pixels=7),
-                    pdk.Layer("TextLayer", pts, get_position=["lon", "lat"], get_text="code", get_size=15, get_color=[11, 60, 93, 255],
+                              get_source_color=[20, 33, 61, 230], get_target_color=[164, 126, 59, 230], get_width=4),
+                    pdk.Layer("ScatterplotLayer", pts, get_position=["lon", "lat"], get_radius=9000, get_fill_color=[247, 245, 240, 255],
+                              get_line_color=[20, 33, 61, 255], stroked=True, line_width_min_pixels=2, radius_min_pixels=7),
+                    pdk.Layer("TextLayer", pts, get_position=["lon", "lat"], get_text="code", get_size=15, get_color=[20, 33, 61, 255],
                               get_pixel_offset=[0, -18])],
             initial_view_state=pdk.ViewState(latitude=35.9, longitude=12.2, zoom=5, pitch=0),
             map_style="light")
         st.pydeck_chart(carte)
     except Exception:
-        st.map(ports[["lat", "lon"]], zoom=5, color=CORAL)
+        st.map(ports[["lat", "lon"]], zoom=5, color=MARINE)
     legs = pd.DataFrame({"De": P.ports[:-1], "Vers": P.ports[1:], "Distance (mn)": P.dist,
                          "Fenêtre d'arrivée (min après le départ)": [f"{x} à {y}" for x, y in zip(P.a, P.b)],
                          "Escale (h)": [t / 60 for t in P.tau]})
@@ -436,13 +445,14 @@ with onglets[2]:
         g1.metric("Carburant économisé (C vs A)", f"{100 * (1 - C['carburant_t'] / A['carburant_t']):.1f} %")
         g2.metric("CO₂ évité (C vs A)", f"{A['co2_t'] - C['co2_t']:.1f} t")
         st.dataframe(tab, hide_index=True)
-        couleurs = [{"A": "#9aa5b1", "B": SUN, "C": TEAL}[k[0]] for k in res]
-        st.markdown("#### ⛽ Carburant par méthode")
-        st.bar_chart(tab.set_index("Méthode")[["Carburant (t)"]], color=[CORAL])
-        st.markdown("#### 🚀 Vitesses par tronçon")
-        prof = pd.DataFrame({k: r["vitesses"] for k, r in res.items()}, index=[f"{x}→{y}" for x, y in zip(P.ports[:-1], P.ports[1:])])
-        st.line_chart(prof, color=couleurs)
-        st.markdown("#### 🕒 Horaires du plan optimisé")
+        couleurs = [{"A": "#9aa5b1", "B": LAITON, "C": MARINE}[k[0]] for k in res]
+        st.markdown("#### Carburant par méthode")
+        st.bar_chart(tab.assign(Méthode=tab["Méthode"].str[:1].map({"A": "A. Service", "B": "B. Vitesse unique", "C": "C. Optimisation"})).set_index("Méthode")[["Carburant (t)"]], color=[MARINE], horizontal=True)
+        st.markdown("#### Vitesses par tronçon")
+        prof = pd.DataFrame({k: r["vitesses"] for k, r in res.items()}, index=[f"{k + 1}. {x.title()} → {y.title()}" for k, (x, y) in enumerate(zip(P.ports[:-1], P.ports[1:]))])
+        prof.columns = [k[0] + ". " + {"A": "Service", "B": "Vitesse unique", "C": "Optimisation"}[k[0]] for k in prof.columns]
+        st.line_chart(prof, color=couleurs, y_label="nœuds")
+        st.markdown("#### Horaires du plan optimisé")
         st.dataframe(pd.DataFrame(c.horaires(P, C["vitesses"], hs, vent, params)), hide_index=True)
         if vent:
             st.info("Escale de Zarzis annulée : le navire arrive trop tôt à La Goulette et attend à l'ancre. Le calendrier devrait être révisé. "
@@ -457,5 +467,5 @@ with onglets[3]:
 with onglets[4]:
     st.markdown("Chaque valeur du modèle est classée : **confirmée par le port**, **publique** (avec source), **norme**, ou **hypothèse**.")
     st.dataframe(pd.DataFrame(c.lire_csv("hypotheses.csv")), hide_index=True)
-    st.markdown("#### 🔬 Sensibilité (résultats pré-calculés)")
+    st.markdown("#### Sensibilité (résultats pré-calculés)")
     st.dataframe(pd.read_csv(io.StringIO(DATA["sensibilite.csv"]))[["scenario", "cas", "vitesses_kn", "gain_carburant_pct", "co2_evite_t"]], hide_index=True)
